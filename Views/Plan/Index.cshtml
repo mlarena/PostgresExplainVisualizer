@@ -1,0 +1,73 @@
+@{
+    ViewData["Title"] = "PostgreSQL Plan Visualizer";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 sidebar">
+            <h4>Вставьте JSON план</h4>
+            <textarea id="planInput" class="form-control" rows="10" 
+                placeholder='[{"Plan": {"Node Type": "Seq Scan"...'></textarea>
+            <button id="parseBtn" class="btn btn-primary mt-2 w-100">
+                Визуализировать
+            </button>
+            
+            <div class="legend mt-3" style="font-size: 0.85em;">
+                <h6>Легенда</h6>
+                <div class="d-flex align-items-center mb-1">
+                    <span style="width: 12px; height: 12px; border-radius: 50%; background: #28a745; display: inline-block; margin-right: 6px;"></span>
+                    <span>Точная оценка (±2x)</span>
+                </div>
+                <div class="d-flex align-items-center mb-1">
+                    <span style="width: 12px; height: 12px; border-radius: 50%; background: #ffc107; display: inline-block; margin-right: 6px;"></span>
+                    <span>Средняя точность (±10x)</span>
+                </div>
+                <div class="d-flex align-items-center mb-1">
+                    <span style="width: 12px; height: 12px; border-radius: 50%; background: #dc3545; display: inline-block; margin-right: 6px;"></span>
+                    <span>Неточная оценка (>10x)</span>
+                </div>
+                <div class="d-flex align-items-center mb-1">
+                    <span style="width: 12px; height: 12px; border-radius: 50%; background: #e74c3c; display: inline-block; margin-right: 6px; animation: pulse 2s infinite;"></span>
+                    <span>Высокое I/O (>1000 read)</span>
+                </div>
+            </div>
+            
+            <div id="summary" class="mt-4 d-none">
+                <h5>Сводка</h5>
+                <div class="metric">
+                    <span class="label">Planning Time:</span>
+                    <span id="planningTime" class="value"></span>
+                </div>
+                <div class="metric">
+                    <span class="label">Execution Time:</span>
+                    <span id="executionTime" class="value"></span>
+                </div>
+                <div class="metric">
+                    <span class="label">Total Cost:</span>
+                    <span id="totalCost" class="value"></span>
+                </div>
+            </div>
+
+            <div id="issues" class="mt-4 d-none">
+                <h5>Проблемы</h5>
+                <div id="issuesList"></div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="toolbar">
+                <button class="btn btn-sm btn-outline-secondary" onclick="zoomIn()">+</button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="zoomOut()">-</button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="resetZoom()">Reset</button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="toggleHeatmap()">Heatmap</button>
+            </div>
+            <div id="viz-container"></div>
+            <div id="node-details" class="node-panel d-none"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="~/js/planVisualizer.js"></script>
+}

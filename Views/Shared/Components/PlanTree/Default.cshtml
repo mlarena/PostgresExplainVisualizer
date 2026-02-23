@@ -1,0 +1,18 @@
+@model PostgresExplainVisualizer.Models.VisualizationData
+
+<div class="plan-tree-component">
+    <div id="tree-container" data-plan='@Json.Serialize(Model.Root)'></div>
+    
+    @if (Model.Issues?.Any() == true)
+    {
+        <div class="issues-panel">
+            <h6>Обнаружены проблемы:</h6>
+            @foreach (var issue in Model.Issues)
+            {
+                <div class="alert alert-@issue.Severity">
+                    <strong>@issue.NodeType</strong>: @issue.Message
+                </div>
+            }
+        </div>
+    }
+</div>
